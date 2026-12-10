@@ -1,6 +1,6 @@
 # Balkrishna Cards website
 
-Deploy this folder to **https://balkrishnagames.in** (HTTPS is required — the app's relay URL and the WhatsApp
+Deploy this folder to **https://balkrishnagames.github.io/BalkrishnaCards** (HTTPS is required — the app's relay URL and the WhatsApp
 invite App Link both assume it).
 
 ## Pages
@@ -13,7 +13,7 @@ invite App Link both assume it).
 | `privacy.html` | Privacy Policy (required by Play) |
 | `delete-account.html` | Data deletion instructions (required by Play for apps with accounts/server data) |
 | `support.html` | FAQ and contact |
-| `join.html` | Target of the WhatsApp invite link: `https://balkrishnagames.in/join?room=CODE` |
+| `join.html` | Target of the WhatsApp invite link: `https://balkrishnagames.github.io/BalkrishnaCards/join?room=CODE` |
 | `.well-known/assetlinks.json` | Digital Asset Links — needed for the `/join` App Link |
 
 Regenerate everything (rules are pulled from the app so the two can never disagree):
@@ -29,7 +29,7 @@ Two things must be true:
 
 1. **HTTPS**, with a valid certificate.
 2. The relay runs on the same domain under `/relay`, because the app's default server URL is
-   `https://balkrishnagames.in/relay`. With nginx:
+   `https://balkrishnagames.github.io/BalkrishnaCards/relay`. With nginx:
 
 ```nginx
 location /relay/ {
@@ -51,7 +51,7 @@ Start the relay with `node server/server.js` (see `docs/20_BUILD_AND_RUN.md`).
    (Play Console → Release → Setup → App signing).
 2. Add the intent filter to the Android manifest
    (see `docs/20_BUILD_AND_RUN.md`, section "WhatsApp invites").
-3. Verify with `https://https://balkrishnagames.in/.well-known/assetlinks.json` and Google's
+3. Verify with `https://https://balkrishnagames.github.io/BalkrishnaCards/.well-known/assetlinks.json` and Google's
    [Statement List Generator](https://developers.google.com/digital-asset-links/tools/generator).
 
 Until App Links are verified, the invite link still works: it opens `join.html`, which shows the

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 APP_L = os.path.join(ROOT, "unity", "Assets", "Scripts", "App", "L.cs")
 
-DOMAIN = "https://balkrishnagames.in"
+DOMAIN = "https://balkrishnagames.github.io/BalkrishnaCards"
 COMPANY = "Balkrishna Enterprise"
 EMAIL = "balkrishnagames@gmail.com"
 APP_NAME = "Balkrishna Cards"
@@ -524,7 +524,7 @@ def footer(code, updated):
 <h2>More from Balkrishna Games</h2>
 <p>Small games, hard to put down. All free on Google Play. <a href="{hub}/">See every game and app</a>.</p>
 <ul class="apps">{apps}</ul>
-<p><strong>Also on Roblox</strong> &nbsp;<a href="https://www.roblox.com/games/83681441997079/Double-or-Half-Number-Puzzle-Obby">Double or Half</a> &nbsp;<a href="https://www.roblox.com/games/109945008933275/Number-Smash-Cannon-Puzzle">Number Smash</a></p>
+<p><strong>Also on Roblox</strong> &nbsp;<a href="https://www.roblox.com/games/83681441997079/Double-or-Half-Number-Puzzle-Obby">Double or Half</a> &nbsp;<a href="https://www.roblox.com/games/109945008933275/Number-Smash-Cannon-Puzzle">Number Smash</a> &nbsp;<strong>On YouTube</strong> &nbsp;<a href="https://www.youtube.com/channel/UC4zb4Ape8Q8NuuvTFVKZHCg">Gameplay clips from every game</a></p>
 <p>{COMPANY} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p class="small">© {year()} {COMPANY}. {t['rights']} · {t['updated']}: {updated}</p>
 </div></footer>"""
