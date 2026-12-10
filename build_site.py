@@ -29,6 +29,17 @@ COMPANY = "Balkrishna Enterprise"
 EMAIL = "balkrishnagames@gmail.com"
 APP_NAME = "Balkrishna Cards"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.balkrishna.cards"
+# Where this site is served today. DOMAIN (balkrishnagames.in) is kept for App Links docs, but it does not load yet.
+SITE_URL = "https://balkrishnagames.github.io/BalkrishnaCards/"
+
+FAQ = [
+    ("Is Balkrishna Cards free?", "Yes. It is free to download and shows ads. One small one-time payment removes the ads for good."),
+    ("Is it real-money gambling?", "No. Chips are handed out by the group leader inside the app. We never sell chips, and nothing can be cashed out."),
+    ("Which games can I play?", "Seven: Teen Patti, Indian Rummy, Bluff, Andar Bahar, 3-2-5, Gulam Chor and Stack Play."),
+    ("How many people can play together?", "Up to 25 players at one table, all playing at the same time. The app deals, holds the pot and scores every hand."),
+    ("Can we play without internet?", "Yes. Nearby tables work with no internet at all, on the same Wi-Fi or a hotspot. Online tables work across cities."),
+    ("Which languages does it support?", "Twelve: English, Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi, Spanish and French. Each player picks their own."),
+]
 
 LANGS = ["en", "hi", "gu", "mr", "bn", "ta", "te", "kn", "ml", "pa", "es", "fr"]
 LANG_NAMES = {
@@ -514,7 +525,7 @@ def footer(code, updated):
 <p>Small games, hard to put down. All free on Google Play. <a href="{hub}/">See every game and app</a>.</p>
 <ul class="apps">{apps}</ul>
 <p><strong>Also on Roblox</strong> &nbsp;<a href="https://www.roblox.com/games/83681441997079/Double-or-Half-Number-Puzzle-Obby">Double or Half</a> &nbsp;<a href="https://www.roblox.com/games/109945008933275/Number-Smash-Cannon-Puzzle">Number Smash</a></p>
-<p>{COMPANY} · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{DOMAIN}">{DOMAIN}</a></p>
+<p>{COMPANY} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p class="small">© {year()} {COMPANY}. {t['rights']} · {t['updated']}: {updated}</p>
 </div></footer>"""
 
@@ -550,7 +561,7 @@ def lang_bar():
     return f'<div class="card"><p class="small" data-i18n="lang_notice">Choose your language</p>{pills}</div>'
 
 
-def page(title, body, lang_data=True, updated="14 September 2026"):
+def page(title, body, lang_data=True, updated="14 September 2026", extra_head=""):
     chrome_js = JS_CHROME % json.dumps(T, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -560,6 +571,7 @@ def page(title, body, lang_data=True, updated="14 September 2026"):
 <title>{title} · {APP_NAME}</title>
 <meta name="description" content="{APP_NAME} — play Teen Patti, Rummy, Bluff, Andar Bahar, 3-2-5 and Gulam Chor with your family and friends. One deck, every game, no real money.">
 <meta name="theme-color" content="#0b3d2e">
+{extra_head}
 <style>{CSS}</style>
 </head>
 <body>
@@ -631,6 +643,12 @@ def build():
 <a class="btn alt" href="rules.html" data-i18n="nav_rules">How to play</a>
 </div>
 
+<h2>See it in play</h2>
+<div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:10px">{"".join(f'<img src="shots/{n}.jpg" alt="Balkrishna Cards screenshot" loading="lazy" style="height:320px;width:auto;border-radius:14px;border:3px solid #fff;box-shadow:0 5px 0 var(--line)">' for n in range(1, 5))}</div>
+
+<h2>Questions and answers</h2>
+<div class="card">{"".join(f'<h3>{q}</h3><p>{a}</p>' for q, a in FAQ)}</div>
+
 <h2 data-i18n="docs">Documentation</h2>
 <div class="card">
 <p><a href="rules.html" data-i18n="nav_rules">How to play</a> — <span data-i18n="d_rules">Word-for-word rules for every game, in twelve languages.</span></p>
@@ -640,7 +658,20 @@ def build():
 <p><a href="support.html" data-i18n="nav_support">Support</a> — <span data-i18n="d_support">Hosting, joining, troubleshooting, and how to reach us.</span></p>
 </div>
 """
-    write("index.html", page(APP_NAME, index))
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": ["MobileApplication", "VideoGame"], "name": APP_NAME, "url": SITE_URL, "operatingSystem": "ANDROID",
+         "applicationCategory": "GameApplication", "installUrl": PLAY_URL, "sameAs": [PLAY_URL],
+         "description": "Teen Patti, Indian Rummy, Bluff, Andar Bahar, 3-2-5, Gulam Chor and Stack Play for up to 25 players, in twelve languages. No real money.",
+         "image": SITE_URL + "og.jpg", "screenshot": [SITE_URL + f"shots/{n}.jpg" for n in range(1, 5)],
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "publisher": {"@type": "Organization", "name": COMPANY, "url": "https://balkrishnagames.github.io/"}},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
+    head = (f'<link rel="canonical" href="{SITE_URL}">\n<meta property="og:title" content="{APP_NAME}: one deck, every game">\n'
+            f'<meta property="og:description" content="Teen Patti, Rummy, Bluff and more for the whole family, in twelve languages.">\n'
+            f'<meta property="og:type" content="website">\n<meta property="og:url" content="{SITE_URL}">\n'
+            f'<meta property="og:image" content="{SITE_URL}og.jpg">\n<meta name="twitter:card" content="summary_large_image">\n'
+            f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
+    write("index.html", page(APP_NAME, index, extra_head=head))
     written.append("index.html")
 
     # ---------------- rules ----------------
@@ -1114,11 +1145,11 @@ into the room.</p>
     write(".well-known/assetlinks.json", assetlinks)
     written.append(".well-known/assetlinks.json")
 
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
     write("sitemap.xml", "\n".join([
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ] + [f"  <url><loc>{DOMAIN}/{p}</loc></url>" for p in
+    ] + [f"  <url><loc>{SITE_URL}{p}</loc></url>" for p in
          ["index.html", "rules.html", "terms.html", "privacy.html", "delete-account.html", "support.html", "join.html"]]
       + ["</urlset>"]))
     written += ["robots.txt", "sitemap.xml"]
