@@ -404,37 +404,52 @@ T = {
 }
 
 CSS = """
-:root{--felt:#0B3D2E;--felt2:#12523E;--gold:#E7B44C;--cream:#F7F2E7;--ink:#1A1A1F;--soft:#22262b;--danger:#C0392B;--good:#2E9E5B}
+/* Balkrishna Games studio design, card-table colours. Kept inline and with system fonts on purpose:
+   the pages must work offline and show every Indian script. */
+:root{--ink:#1c1638;--ink2:#4a4466;--paper:#f4f7f3;--card:#fff;--line:#dfe6df;--app:#0f6b4c;--deep:#0b3d2e;--soft:#e2f0e8;
+ --red:#c62828;--gold:#e7b44c;--sun:#ffc83d;--coral:#ff6a5c;--mint:#19c3a6;--danger:#C0392B;--good:#1f8a52}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,var(--felt) 0%,#08281e 100%);color:var(--cream);
+body{margin:0;background:var(--paper);color:var(--ink);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif;
  line-height:1.65;-webkit-text-size-adjust:100%}
-a{color:var(--gold)}
-header{position:sticky;top:0;background:rgba(8,40,30,.96);border-bottom:1px solid rgba(231,180,76,.35);padding:10px 16px;z-index:5}
+a{color:var(--deep);text-underline-offset:3px}
+a:hover{color:var(--app)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;z-index:5}
 .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--gold);text-decoration:none}
-nav a{display:inline-block;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:15px}
-nav a:hover{background:rgba(231,180,76,.15)}
-h1{font-size:30px;line-height:1.25;margin:24px 0 8px;color:var(--gold)}
-h2{font-size:22px;margin:28px 0 8px;color:var(--gold)}
-h3{font-size:18px;margin:20px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--deep);color:#fff;box-shadow:0 3px 0 var(--red);font-size:19px}
+nav a{display:inline-block;padding:6px 10px;border-radius:9px;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink2)}
+nav a:hover{background:var(--soft);color:var(--deep)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.025em;margin:28px 0 10px;color:var(--ink);font-weight:800}
+h2{font-size:25px;line-height:1.2;margin:34px 0 10px;color:var(--ink);letter-spacing:-.01em}
+h3{font-size:19px;margin:22px 0 6px}
 p,li{font-size:17px}
-.tag{color:#cfe9dd;font-size:18px;margin:0 0 20px}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(231,180,76,.25);border-radius:14px;padding:16px 18px;margin:14px 0}
-.btn{display:inline-block;background:var(--good);color:#06251a;font-weight:700;padding:12px 18px;border-radius:10px;
- text-decoration:none;margin:8px 8px 8px 0}
-.btn.alt{background:var(--gold);color:#2a1d00}
+.tag{color:var(--ink2);font-size:19px;margin:0 0 22px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.btn{display:inline-block;background:var(--deep);color:#fff;font-weight:700;padding:14px 22px;border-radius:13px;
+ text-decoration:none;margin:8px 10px 8px 0;box-shadow:0 5px 0 var(--ink)}
+.btn:hover{color:#fff}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--deep);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.pill{display:inline-block;background:rgba(231,180,76,.14);border:1px solid rgba(231,180,76,.35);
+.pill{display:inline-block;background:var(--soft);border:1px solid #c9e0d3;color:var(--deep);
  border-radius:999px;padding:4px 12px;margin:3px 4px 3px 0;font-size:14px;cursor:pointer}
-.pill.on{background:var(--gold);color:#2a1d00;font-weight:700}
+.pill.on{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
 .rules li{margin:6px 0}
-footer{border-top:1px solid rgba(231,180,76,.25);padding:20px 16px 40px;color:#bcd6c9;font-size:14px}
-.small{font-size:14px;color:#bcd6c9}
+footer{background:var(--ink);color:#d9d5ee;padding:48px 16px 40px;font-size:14px}
+footer a{color:#fff}
+footer h2{color:#fff;margin:0 0 6px;font-size:26px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:20px 12px;list-style:none;padding:0;margin:20px 0 32px}
+.apps a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#d9d5ee;font-size:13px;font-weight:600;text-align:center;line-height:1.25}
+.apps img{width:68px;height:68px;border-radius:17px}
+.small{font-size:14px;color:var(--ink2)}
+footer .small{color:#b9b3d6}
 table{width:100%;border-collapse:collapse;font-size:16px}
-td,th{border-bottom:1px solid rgba(255,255,255,.12);padding:8px 6px;text-align:left}
-.notice{background:rgba(46,158,91,.16);border-left:4px solid var(--good);padding:10px 14px;border-radius:8px}
-.warn{background:rgba(192,57,43,.14);border-left:4px solid var(--danger);padding:10px 14px;border-radius:8px}
+td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.notice{background:var(--soft);border-left:4px solid var(--app);padding:10px 14px;border-radius:8px}
+.warn{background:#fdecea;border-left:4px solid var(--danger);padding:10px 14px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
 JS_CHROME = """
@@ -482,18 +497,44 @@ def chrome(code):
                           ("delete-account.html", "nav_delete"), ("support.html", "nav_support")]
     )
     return f"""<header><div class="wrap" style="padding:0">
-<a class="brand" href="index.html">♠ {APP_NAME}</a>
+<a class="brand" href="index.html"><b aria-hidden="true">♠</b>{APP_NAME}</a>
 <nav style="margin-top:6px">{links}</nav>
 </div></header>"""
 
 
 def footer(code, updated):
     t = T["en"]
-    return f"""<footer><div class="wrap">
+    hub = "https://balkrishnagames.github.io"
+    apps = "".join(
+        f'<li><a href="https://play.google.com/store/apps/details?id={p}"><img src="{hub}/assets/icons/{i}.png" width="68" height="68" alt="" loading="lazy">{n}</a></li>'
+        for i, n, p in OTHER_APPS)
+    return f"""<footer><div class="wrap" style="padding-bottom:0">
 <p><strong>{APP_NAME}</strong> — {t['footer']}</p>
+<h2>More from Balkrishna Games</h2>
+<p>Small games, hard to put down. All free on Google Play. <a href="{hub}/">See every game and app</a>.</p>
+<ul class="apps">{apps}</ul>
+<p><strong>Also on Roblox</strong> &nbsp;<a href="https://www.roblox.com/games/83681441997079/Double-or-Half-Number-Puzzle-Obby">Double or Half</a> &nbsp;<a href="https://www.roblox.com/games/109945008933275/Number-Smash-Cannon-Puzzle">Number Smash</a></p>
 <p>{COMPANY} · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{DOMAIN}">{DOMAIN}</a></p>
 <p class="small">© {year()} {COMPANY}. {t['rights']} · {t['updated']}: {updated}</p>
 </div></footer>"""
+
+
+# The studio's other apps for the footer: (icon on the hub site, name, package). Keep in step with
+# websites/_kit/build.py LIVE.
+OTHER_APPS = [
+    ("doubleorhalf", "Double or Half", "com.balkrishnaenterprise.doubleorhalf"),
+    ("numbersmash", "Number Smash", "com.balkrishnaenterprise.numbersmash"),
+    ("sudoku", "Sudoku Master", "com.balkrishna.sudokumaster"),
+    ("wordsearch", "Word Search", "com.balkrishna.wordsearch"),
+    ("game2048", "2048", "com.balkrishnaenterprise.game2048"),
+    ("blockforge", "Block Forge", "com.pocketforge.blockforge"),
+    ("arrowescape", "Arrow Escape", "com.balkrishnaenterprise.arrowescape"),
+    ("catnook", "Cat Nook", "com.balkrishna.catnook"),
+    ("stackblaze", "Stack Blaze", "com.balkrishna.stackblaze"),
+    ("spindle", "Spindle", "com.balkrishna.spindle"),
+    ("ananta", "Ananta Japa", "com.anantajapa.app"),
+    ("sticky", "Sticky Notes Pro", "com.balkrishna.stickynoteswidgetpro"),
+]
 
 
 def year():
@@ -518,6 +559,7 @@ def page(title, body, lang_data=True, updated="14 September 2026"):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · {APP_NAME}</title>
 <meta name="description" content="{APP_NAME} — play Teen Patti, Rummy, Bluff, Andar Bahar, 3-2-5 and Gulam Chor with your family and friends. One deck, every game, no real money.">
+<meta name="theme-color" content="#0b3d2e">
 <style>{CSS}</style>
 </head>
 <body>
